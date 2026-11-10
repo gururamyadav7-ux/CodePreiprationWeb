@@ -3,8 +3,10 @@ import { useState } from "react";
 import { Menu, X, ArrowUpRight } from "lucide-react";
 import { SiGooglesummerofcode } from "react-icons/si";
 import { MdOutlineShoppingCart } from "react-icons/md";
+import { useNavigate } from "react-router-dom";
 
 const Header = () => {
+    const navigate = useNavigate()
     const [open, setOpen] = useState(false);
 
     const navLinks = [
@@ -54,7 +56,7 @@ const Header = () => {
                     {/* Desktop Navigation */}
                     <nav className="hidden md:flex items-center gap-1">
                         {navLinks.map((link) => (
-                            <a
+                            <a onClick={()=> navigate("/pricing")}
                                 key={link.name}
                                 href={link.href}
                                 className="relative px-4 py-2 text-sm text-gray-400

@@ -5,6 +5,8 @@ import Register from "./Register/RegisterPage";
 import OTPVerify from "./OTPVerify/OTPVerify";
 import ForgotPassword from "./ForgetPassword/ForgetPassword";
 import Getstart from "./Getsatart/Getstart";
+import DitelsLandingPage from "./DitelssLandingPage/DitelsLandingPage";
+import PricingCard from "./PriceCard/PriceCard";
 
 export const router = createBrowserRouter([
     {
@@ -30,6 +32,14 @@ export const router = createBrowserRouter([
     {
         path: "/get-started",
         element: <Getstart />,
+    },
+    {
+        path: "/DitelsLandingPage",
+        element: <DitelsLandingPage />,
+    },
+    {
+        path: "/pricing",
+        element: <PricingCard />,
     },
 
     {

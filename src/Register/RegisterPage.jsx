@@ -274,7 +274,7 @@ const Register = () => {
                     <p className="mt-7 text-center text-sm text-gray-400">
                         Already have an account?{" "}
                         <button
-                            onClick={() => navigate("/")}
+                            onClick={() => navigate("/login")}
                             className="font-semibold text-cyan-400 transition hover:text-cyan-300"
                         >
                             Login

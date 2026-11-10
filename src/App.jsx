@@ -11,7 +11,7 @@ import PremiumFAQ from "./queation/Queastion";
 
 const App = () => {
   return (
-    <div className="container h-auto mx-auto flex flex-col items-center justify-center ">
+    <div className=" h-auto w-full flex flex-col items-center bg-slate-950 justify-center ">
       <LandingPage />
       <Aboute />
       <Course />

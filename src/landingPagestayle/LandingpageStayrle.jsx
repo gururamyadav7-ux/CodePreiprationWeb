@@ -8,9 +8,14 @@ import {
     ShieldCheck,
     Code2,
 } from "lucide-react";
+import { useState } from "react";
+
+import { GoX } from "react-icons/go";
+import { IoReorderThree } from "react-icons/io5";
 
 const LandingPage = () => {
     const navigate = useNavigate();
+    const [isOpen, setIsOpen] = useState(false);
     return (
         <div className="min-h-screen overflow-hidden bg-slate-950 text-white">
 
@@ -27,40 +32,59 @@ const LandingPage = () => {
                         UIScodeHelp<span className="text-blue-400">.</span>
                     </span>
                 </div>
-
-                {/* Desktop Links */}
-                <div className="hidden items-center gap-8 md:flex">
-                    <a href="#home" className="text-sm text-slate-300 transition hover:text-white">
-                        Home
-                    </a>
-
-                    <a href="#features" className="text-sm text-slate-300 transition hover:text-white">
-                        Features
-                    </a>
-
-                    <a href="#about" className="text-sm text-slate-300 transition hover:text-white">
-                        About
-                    </a>
-
-                    <a href="#pricing" className="text-sm text-slate-300 transition hover:text-white">
-                        Pricing
-                    </a>
-                </div>
-
-                {/* login input button */}
-                <div className="hidden md:block">
-                    <button onClick={() => navigate("/login")} className="rounded-full border border-slate-700 bg-white/5 px-5 py-2.5 text-sm font-medium backdrop-blur-md transition hover:border-blue-500 hover:bg-blue-500/10">
-                        Log in
-                    </button>
-                    <button onClick={() => navigate("/register")} className="ml-4 rounded-full bg-blue-500 px-5 py-2.5 text-sm font-medium text-white transition hover:bg-blue-600">
-                        Sign up
-                    </button>
-                </div>
-
-                {/* Navbar Button */}
-                <button onClick={() => navigate("/get-started")} className="hidden rounded-full border border-slate-700 bg-white/5 px-5 py-2.5 text-sm font-medium backdrop-blur-md transition hover:border-blue-500 hover:bg-blue-500/10 md:block">
-                    Get Started
+                <button
+                    onClick={() => setIsOpen(!isOpen)}
+                    className="md:hidden"
+                >
+                    <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-blue-500 to-purple-600 shadow-lg shadow-blue-500/30">
+                        <IoReorderThree size={35} />
+                    </div>
                 </button>
+
+                <div className={`md:h-full md:block flex flex-col md:flex md:items-center md:flex-row bg-slate-950 md:gap-4 justify-start  items-center md:gap-0 gap-6 w-full absolute right-0 top-0 h-[100vh] pt-10 md:pt-0 md:place-content-end md:static md:w-auto ${isOpen ? "block" : "hidden"}`}>
+                    <i>
+                        <div className="flex md:hidden absolute right-6 top-6 h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-blue-500 to-purple-600 shadow-lg shadow-blue-500/30">
+                            <GoX
+                                size={30}
+                                className="cursor-pointer md:hidden"
+                                onClick={() => setIsOpen(false)}
+                            />
+                        </div>
+                    </i>
+                    {/* Desktop Links */}
+                    <div className=" items-center mr-15 gap-8 flex flex-col md:flex-row md:flex">
+                        <a href="#home" className="text-sm text-slate-300 transition hover:text-white">
+                            Home
+                        </a>
+
+                        <a href="#features" className="text-sm text-slate-300 transition hover:text-white">
+                            Features
+                        </a>
+
+                        <a href="#about" className="text-sm text-slate-300 transition hover:text-white">
+                            About
+                        </a>
+
+                        <a href="#pricing" className="text-sm text-slate-300 transition hover:text-white">
+                            Pricing
+                        </a>
+                    </div>
+
+                    {/* login input button */}
+                    <div className=" flex items-center mr-5 gap-6 md:gap-2">
+                        <button onClick={() => navigate("/login")} className="rounded-full border border-slate-700 bg-white/5 px-5 py-2.5 text-sm font-medium backdrop-blur-md transition hover:border-blue-500 hover:bg-blue-500/10">
+                            Log in
+                        </button>
+                        <button onClick={() => navigate("/register")} className="ml-4 rounded-full bg-blue-500 px-5 py-2.5 text-sm font-medium text-white transition hover:bg-blue-600">
+                            Sign up
+                        </button>
+                    </div>
+
+                    {/* Navbar Button */}
+                    <button onClick={() => navigate("/get-started")} className="hidden rounded-full border border-slate-700 bg-white/5 px-5 py-2.5 text-sm font-medium backdrop-blur-md transition hover:border-blue-500 hover:bg-blue-500/10 md:block">
+                        Get Started
+                    </button>
+                </div>
             </nav>
 
             {/* ================= HERO ================= */}
