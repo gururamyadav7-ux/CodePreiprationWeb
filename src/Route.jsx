@@ -30,7 +30,7 @@ export const router = createBrowserRouter([
         element: <App />,
     },
     {
-        path: "/get-started",
+        path: "/get-started/:id",
         element: <Getstart />,
     },
     {

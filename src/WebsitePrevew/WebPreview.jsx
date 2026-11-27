@@ -3,20 +3,33 @@ import Feature from "./Feature"
 import Pagesweb from "./Pagesweb"
 import PremiumTable from "./Tabel"
 import { FaStar } from "react-icons/fa6";
+import { useParams } from "react-router-dom";
+import cards from "../FigmaCardManage/Figma";
 
 
 const WebPreview = () => {
+    const { id } = useParams();
+
+    const product = cards.find(
+        (item) => {
+            return item.id === Number(id)
+        }
+    );
+
+    console.log(product);
+
+
     const [Description, setDescription] = useState(true)
     const [Reviews, setReviews] = useState(false)
     const [Changelog, setChangelog] = useState(false)
     return (
         <div className="lg:w-[60%] w-full p-5">
             <h3 className="text-white text-2xl mb-5">Zone - Multipurpose Landing Page + UI Kit</h3>
-            <div className="w-full rounded-lg overflow-hidden bg-gray-200 relative">
+            <div className="w-full rounded-lg overflow-hidden cursor-pointer bg-gray-200 relative">
                 {/* Web preview content */}
                 <img src="https://techstartups.com/wp-content/uploads/2025/05/Figma.jpg" alt="" />
-                <div className=" absolute top-0 left-0 w-full h-full bg-black/50 opacity-0 hover:opacity-100 flex items-center justify-center">
-                    <button className="bg-blue-600 text-white px-4 py-2 rounded"> Live Preview</button>
+                <div className=" cursor-pointer absolute top-0 left-0 w-full h-full bg-black/50 opacity-0 hover:opacity-100 flex items-center justify-center">
+                    <button className="bg-blue-600 cursor-pointer text-white px-4 py-2 rounded"> Live Preview</button>
                 </div>
             </div>
             <div className="flex flex-col gap-4 mt-4">

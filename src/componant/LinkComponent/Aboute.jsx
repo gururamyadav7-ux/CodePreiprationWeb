@@ -17,7 +17,7 @@ const Aboute = () => {
         duration: 1,
         scrollTrigger: {
           trigger: boxRef.current,
-          start: "top 80%",
+          start: "top 50%",
           end: "top 30%",
           scrub: true,
         },

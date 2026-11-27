@@ -18,16 +18,10 @@ const FigmaCard = () => {
         { id: 12, src: "https://s3-figma-hubfile-images-production-cdn-cgi.figma.com/cdn-cgi/image/format=auto,quality=85,width=1600/hub/file/carousel/img/3d09dc6fab5fd82f9b17418178e0699fbc25b365/c01a76b0b1e7f0607d79680fd723386413ee9e96", time: "4h", webSiteName: "AI SaaS Website Design – Premium Landing Page for AI Tools" },
 
     ];
-
-    const onClick = () => {
-        navigate("/DitelsLandingPage")
-        console.log("About clicked");
-    };
-
     return (
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-2 xl:grid-cols-3 gap-6 w-full min-h-screen p-6 bg-slate-950">
             {cards.map((card) => (
-                <Card onClick={onClick} key={card.id} src={card.src} time={card.time} userName={card.userName} webSiteName={card.webSiteName} />
+                <Card onClick={() => navigate(`/get-started/:${card.id}`)} key={card.id} src={card.src} time={card.time} userName={card.userName} webSiteName={card.webSiteName} />
             ))}
         </div>
     );

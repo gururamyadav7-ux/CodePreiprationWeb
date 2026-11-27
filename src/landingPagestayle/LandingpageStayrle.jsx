@@ -1,8 +1,6 @@
 import { useNavigate } from "react-router-dom";
 import { SiGooglesummerofcode } from "react-icons/si";
 import {
-    ArrowRight,
-    Play,
     CheckCircle2,
     Zap,
     ShieldCheck,
@@ -12,15 +10,38 @@ import { useState } from "react";
 
 import { GoX } from "react-icons/go";
 import { IoReorderThree } from "react-icons/io5";
+import bgUis from "../assets/bglogo.jpeg"
+import ParticleAnimation from "../Particale-Animation/Partical";
+import { useEffect, useRef } from "react";
+import gsap from "gsap";
+import HerosectioneSecond from "../HerosectionPage/HerosectioneSecond";
 
 const LandingPage = () => {
     const navigate = useNavigate();
     const [isOpen, setIsOpen] = useState(false);
-    return (
-        <div className="min-h-screen overflow-hidden bg-slate-950 text-white">
+    const cardRef = useRef(null);
 
+    useEffect(() => {
+        gsap.fromTo(
+            cardRef.current,
+            {
+                y: -100,
+                opacity: 0,
+                scale: 0.9,
+            },
+            {
+                y: 0,
+                opacity: 1,
+                scale: 1,
+                duration: 1,
+                ease: "bounce.out",
+            }
+        );
+    }, []);
+    return (
+        <div className="w-full overflow-hidden bg-slate-950 text-white">
             {/* ================= NAVBAR ================= */}
-            <nav className="relative border-b border-slate-700 z-50 mx-auto flex max-w-7xl items-center justify-between px-6 py-6 lg:px-8">
+            <nav className="relative border-b border-slate-700 z-50 mx-auto flex  items-center justify-between px-6 py-6 lg:px-8">
 
                 {/* Logo */}
                 <div className="flex items-center gap-2">
@@ -81,7 +102,7 @@ const LandingPage = () => {
                     </div>
 
                     {/* Navbar Button */}
-                    <button onClick={() => navigate("/get-started")} className="hidden rounded-full border border-slate-700 bg-white/5 px-5 py-2.5 text-sm font-medium backdrop-blur-md transition hover:border-blue-500 hover:bg-blue-500/10 md:block">
+                    <button onClick={() => navigate("/get-started/:1")} className="hidden rounded-full border border-slate-700 bg-white/5 px-5 py-2.5 text-sm font-medium backdrop-blur-md transition hover:border-blue-500 hover:bg-blue-500/10 md:block">
                         Get Started
                     </button>
                 </div>
@@ -90,64 +111,51 @@ const LandingPage = () => {
             {/* ================= HERO ================= */}
             <section
                 id="home"
-                className="relative mx-auto max-w-7xl px-6 pb-24 pt-16 lg:px-8 lg:pb-32 lg:pt-24"
+                className="relative w-full"
             >
+                <div className=" relative w-full h-screen ">
+                    <div className="w-full relative">
+                        <img src={bgUis} alt="" className=" w-full" />
+                        <div className=" absolute top-0 left-0 bg-slate-950/5 z-20 w-full h-full">
 
-                {/* Glow */}
-                <div className="absolute left-1/2 top-0 -z-10 h-[500px] w-[500px] -translate-x-1/2 rounded-full bg-blue-600/20 blur-[120px]" />
-
-                <div className="absolute right-0 top-40 -z-10 h-72 w-72 rounded-full bg-purple-600/20 blur-[100px]" />
-
-                {/* Badge */}
-                <div className="mx-auto flex w-fit items-center gap-2 rounded-full border border-blue-500/20 bg-blue-500/10 px-4 py-2 text-sm text-blue-300 backdrop-blur-md">
-                    <Zap size={15} />
-                    Build something extraordinary
-                </div>
-
-                {/* Heading */}
-                <div className="mx-auto mt-8 max-w-5xl text-center">
-
-                    <h1 className="text-5xl font-black leading-[1.05] tracking-tight sm:text-6xl lg:text-8xl">
-                        Create
-                        <span className="bg-gradient-to-r ml-3 from-blue-400 via-purple-400 to-pink-400 bg-clip-text text-transparent">
-                            website
-                        </span>
-                        <br />
-                        experiences that matter.
-                    </h1>
-
-                    <p className="mx-auto mt-7 max-w-2xl text-base leading-7 text-slate-400 sm:text-lg">
-                        Build beautiful, fast and scalable digital products with a modern
-                        technology stack designed for the next generation of the web.
-                    </p>
-
-                    {/* Buttons */}
-                    <div className="mt-9 flex flex-col items-center justify-center gap-4 sm:flex-row">
-
-                        <button onClick={() => navigate("/get-started")} className="group flex items-center gap-2 rounded-full bg-gradient-to-r from-blue-500 to-purple-600 px-7 py-3.5 font-semibold shadow-xl shadow-blue-600/20 transition duration-300 hover:-translate-y-1 hover:shadow-blue-500/40">
-                            Start Building
-
-                            <ArrowRight
-                                size={18}
-                                className="transition group-hover:translate-x-1"
-                            />
-                        </button>
-
-                        <button onClick={() => navigate("/watch-demo")} className="flex items-center gap-2 rounded-full border border-slate-700 bg-white/5 px-7 py-3.5 font-semibold backdrop-blur-md transition hover:border-slate-500 hover:bg-white/10">
-                            <Play size={16} fill="currentColor" />
-                            Watch Demo
-                        </button>
-
+                        </div>
+                    </div>
+                    <div className=" absolute top-0 w-full h-full">
+                        <ParticleAnimation />
+                    </div>
+                    <div className=" absolute top-0 z-30 w-full h-full">
+                        <div ref={cardRef} className=" bg-black/70 h-[70vh] lg:ml-5 rounded-xl border border-slate-700 lg:w-[30%] ml-2 w-[95%] flex flex-col items-center justify-center gap-8 px-20 mt-20">
+                            <h1 className="text-5xl font-extrabold text-orange-600 text-shadow-white">UIS<span className=" text-3xl text-white">code</span><span className=" text-white text-2xl">help</span><span className=" bg-orange-600 w-[5px] h-[5px] "></span></h1>
+                            <p className=" text-center">
+                                Lorem ipsum dolor sit amet consectetur adipisicing elit. Sunt quia similique aut magnam quam perspiciatis minima adipisci. Harum exercitationem debitis commodi veritatis libero? Est, minima a maiores accusantium minus omnis.
+                            </p>
+                            <div className=" flex gap-3">
+                                {/* Navbar Button */}
+                                <button onClick={() => navigate("/get-started/:1")} className="hidden rounded-full border border-slate-700 bg-white/5 px-5 py-2.5 text-sm font-medium backdrop-blur-md transition hover:border-blue-500 hover:bg-blue-500/10 md:block">
+                                    Get Started
+                                </button>
+                                {/* Navbar Button */}
+                                <button onClick={() => navigate("/get-started")} className="hidden rounded-full border border-slate-700 bg-blue-600 px-5 py-2.5 text-sm font-medium backdrop-blur-md transition hover:border-blue-500 hover:bg-blue-500/10 md:block">
+                                    Demo video
+                                </button>
+                            </div>
+                        </div>
                     </div>
                 </div>
 
+                <HerosectioneSecond/>
+
+
+                {/* Glow */}
+                <div className="absolute left-1/2 top-0 -z-10 h-[500px] w-[500px] -translate-x-1/2 rounded-full bg-blue-600/20 blur-[120px]" />
+                <div className="absolute right-0 top-40 -z-10 h-72 w-72 rounded-full bg-purple-600/20 blur-[100px]" />
                 {/* ================= HERO CARD ================= */}
-                <div className="relative mx-auto mt-20 max-w-5xl">
+                <div className="relative mx-auto mt-10 max-w-5xl">
 
                     {/* Glow */}
                     <div className="absolute -inset-5 -z-10 rounded-[35px] bg-gradient-to-r from-blue-600/20 via-purple-600/20 to-pink-600/20 blur-2xl" />
 
-                    <div className="overflow-hidden rounded-3xl border border-white/10 bg-white/[0.04] shadow-2xl backdrop-blur-xl">
+                    <div className=" mb-10 overflow-hidden rounded-3xl border border-white/10 bg-white/[0.04] shadow-2xl backdrop-blur-xl">
 
                         {/* Browser Header */}
                         <div className="flex items-center gap-2 border-b border-white/10 px-5 py-4">
@@ -299,39 +307,6 @@ const LandingPage = () => {
 
                 </div>
             </section>
-
-            {/* ================= CTA ================= */}
-            <section id="pricing" className="px-6 pb-24 lg:px-8">
-
-                <div className="relative mx-auto max-w-6xl overflow-hidden rounded-[2rem] border border-white/10 bg-gradient-to-br from-blue-600/20 via-purple-600/10 to-pink-600/10 px-6 py-20 text-center backdrop-blur-xl sm:px-12">
-
-                    <div className="absolute left-1/2 top-0 -z-10 h-64 w-64 -translate-x-1/2 rounded-full bg-blue-500/20 blur-[100px]" />
-
-                    <p className="text-sm font-semibold uppercase tracking-[0.2em] text-blue-300">
-                        Start Today
-                    </p>
-
-                    <h2 className="mx-auto mt-4 max-w-3xl text-4xl font-black sm:text-6xl">
-                        Turn your idea into something incredible.
-                    </h2>
-
-                    <p className="mx-auto mt-6 max-w-xl text-slate-400">
-                        Start building your next digital experience with a modern,
-                        powerful and flexible platform.
-                    </p>
-
-                    <button className="group mt-9 inline-flex items-center gap-2 rounded-full bg-white px-7 py-3.5 font-semibold text-slate-950 transition hover:-translate-y-1 hover:shadow-2xl">
-                        Get Started
-
-                        <ArrowRight
-                            size={18}
-                            className="transition group-hover:translate-x-1"
-                        />
-                    </button>
-
-                </div>
-            </section>
-
         </div>
     );
 };
