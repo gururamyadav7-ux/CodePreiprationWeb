@@ -1,24 +1,106 @@
-import { useState } from "react"
+
+import { useRef, useState, useLayoutEffect, useEffect } from "react";
+import gsap from "gsap";
+
+const SearchItem = [
+    {
+        id: 1,
+        Name: "React+Admin+Deshbord"
+    },
+    {
+        id: 2,
+        Name: "Admin & Dashboard"
+    },
+    {
+        id: 3,
+        Name: "Admin & Dashboard"
+    },
+    {
+        id: 4,
+        Name: "Landing & Corporate"
+    },
+    {
+        id: 5,
+        Name: "Admin & Dashboard"
+    },
+    {
+        id: 6,
+        Name: "Admin & Dashboard"
+    },
+]
+
+const slides = [
+    {
+        title: "to kickstart your project",
+        subtitle: "Bring your imagination to life.",
+    },
+    {
+        title: "to impress your users",
+        subtitle: "Think beyond boundaries.",
+    },
+    {
+        title: "to finish your project faste",
+        subtitle: "Make every moment meaningful.",
+    },
+];
 
 
 const HerosectioneSecond = () => {
     const [figma1, setFigma1] = useState(false)
     const [figma2, setFigma2] = useState(false)
     const [figma3, setFigma3] = useState(false)
+
+    const [index, setIndex] = useState(0);
+    const contentRef = useRef(null);
+
+    // GSAP animation
+    useLayoutEffect(() => {
+        const ctx = gsap.context(() => {
+            gsap.fromTo(
+                ".animate-text",
+                {
+                    y: 70,
+                    opacity: 0,
+                    filter: "blur(10px)",
+                },
+                {
+                    y: 0,
+                    opacity: 1,
+                    filter: "blur(0px)",
+                    duration: 1,
+                    stagger: 0.2,
+                    ease: "power4.out",
+                }
+            );
+        }, contentRef);
+
+        return () => ctx.revert();
+    }, [index]);
+
+    // Auto slide every 3 seconds
+    useEffect(() => {
+        const timer = setInterval(() => {
+            setIndex((prev) => (prev + 1) % slides.length);
+        }, 3000);
+
+        return () => clearInterval(timer);
+    }, []);
+
+
     return (
         <div className=" w-full h-auto lg:h-screen flex">
             <div className=" lg:ml-8 lg:w-1/2 w-full h-full flex items-center justify-center">
 
                 <div className="flex flex-col gap-4 px-2">
-                    <h4 className="lg:text-5xl text-3xl font-bold ">
+                    <h4 className="lg:text-5xl text-2xl font-bold ">
                         Premium React templates
                     </h4>
-                    <div>
-                        <p className=" lg:text-3xl text-xl font-bold text-orange-600">
-                            Premium React templates slid change
-                        </p>
+                    <div ref={contentRef}>
+                        <h1 className="animate-text  text-orange-600 text-xl md:text-4xl font-bold">
+                            {slides[index].title}
+                            <span className="text-green-600">.</span>
+                        </h1>
                     </div>
-
                     <div>
                         <p className=" lg:w-1/2 w-full">
                             A collection of the best React templates and tools curated and verified by Material UI's creators.
@@ -38,26 +120,14 @@ const HerosectioneSecond = () => {
                     </div>
 
                     <div className="flex flex-wrap gap-2">
-                        <button className="px-2 py-1 rounded-2xl bg-black text-white">
-                            React+Admin+Deshbord
-                        </button>
-                        <button className="px-2 py-1 rounded-2xl bg-black text-white">
-                            React+Admin+Deshbord
-                        </button>
-                        <button className="px-2 py-1 rounded-2xl bg-black text-white">
-                            React+Admin+Deshbord
-                        </button>
-                        <button className="px-2 py-1 rounded-2xl bg-black text-white">
-                            React+Admin+Deshbord
-                        </button>
-                        <button className="px-2 py-1 rounded-2xl bg-black text-white">
-                            React+Admin+Deshbord
-                        </button>
-                        <button className="px-2 py-1 rounded-2xl bg-black text-white">
-                            React+Admin+Deshbord
-                        </button>
+                        {
+                            SearchItem.map((item) => (
+                                <button key={item.id} className="px-2 py-1 rounded-2xl bg-black text-white">
+                                    {item.Name}
+                                </button>
+                            ))
+                        }
                     </div>
-
                 </div>
 
             </div>

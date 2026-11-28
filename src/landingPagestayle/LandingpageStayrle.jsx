@@ -124,18 +124,18 @@ const LandingPage = () => {
                         <ParticleAnimation />
                     </div>
                     <div className=" absolute top-0 z-30 w-full h-full">
-                        <div ref={cardRef} className=" bg-black/70 h-[70vh] lg:ml-5 rounded-xl border border-slate-700 lg:w-[30%] ml-2 w-[95%] flex flex-col items-center justify-center gap-8 px-20 mt-20">
+                        <div ref={cardRef} className=" bg-black/70 h-[70vh] lg:ml-5 rounded-xl border border-slate-700 lg:w-[30%] ml-2 w-[95%] flex flex-col items-center justify-center gap-8 lg:px-20 mt-20">
                             <h1 className="text-5xl font-extrabold text-orange-600 text-shadow-white">UIS<span className=" text-3xl text-white">code</span><span className=" text-white text-2xl">help</span><span className=" bg-orange-600 w-[5px] h-[5px] "></span></h1>
                             <p className=" text-center">
                                 Lorem ipsum dolor sit amet consectetur adipisicing elit. Sunt quia similique aut magnam quam perspiciatis minima adipisci. Harum exercitationem debitis commodi veritatis libero? Est, minima a maiores accusantium minus omnis.
                             </p>
-                            <div className=" flex gap-3">
+                            <div className=" flex lg:gap-3 gap-2">
                                 {/* Navbar Button */}
-                                <button onClick={() => navigate("/get-started/:1")} className="hidden rounded-full border border-slate-700 bg-white/5 px-5 py-2.5 text-sm font-medium backdrop-blur-md transition hover:border-blue-500 hover:bg-blue-500/10 md:block">
+                                <button onClick={() => navigate("/get-started/:1")} className=" rounded-full border border-slate-700 bg-white/5 px-5 py-2.5 text-sm font-medium backdrop-blur-md transition hover:border-blue-500 hover:bg-blue-500/10 md:block">
                                     Get Started
                                 </button>
                                 {/* Navbar Button */}
-                                <button onClick={() => navigate("/get-started")} className="hidden rounded-full border border-slate-700 bg-blue-600 px-5 py-2.5 text-sm font-medium backdrop-blur-md transition hover:border-blue-500 hover:bg-blue-500/10 md:block">
+                                <button onClick={() => navigate("/get-started")} className=" rounded-full border border-slate-700 bg-blue-600 px-5 py-2.5 text-sm font-medium backdrop-blur-md transition hover:border-blue-500 hover:bg-blue-500/10 md:block">
                                     Demo video
                                 </button>
                             </div>
@@ -143,7 +143,7 @@ const LandingPage = () => {
                     </div>
                 </div>
 
-                <HerosectioneSecond/>
+                <HerosectioneSecond />
 
 
                 {/* Glow */}
