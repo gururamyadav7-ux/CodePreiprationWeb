@@ -56,7 +56,7 @@ const Header = () => {
                     {/* Desktop Navigation */}
                     <nav className="hidden md:flex items-center gap-1">
                         {navLinks.map((link) => (
-                            <a onClick={()=> navigate("/pricing")}
+                            <a onClick={() => navigate("/pricing")}
                                 key={link.name}
                                 href={link.href}
                                 className="relative px-4 py-2 text-sm text-gray-400
@@ -78,28 +78,21 @@ const Header = () => {
                     {/* Desktop Actions */}
                     <div className="hidden md:flex items-center gap-3">
                         <button
-                            className="px-4 py-2 text-sm text-gray-300
-                hover:text-white transition"
+                            onClick={() => navigate("/login")}
+                            className="px-4 py-2 text-sm text-gray-300 hover:text-white transition"
                         >
                             Login
                         </button>
 
                         <button
-                            className="group flex items-center gap-2
-                px-5 py-2.5 rounded-xl
-                text-sm font-semibold text-white
-                bg-gradient-to-r from-blue-600 to-purple-600
-                hover:from-blue-500 hover:to-pink-500
-                shadow-lg shadow-purple-500/20
-                hover:shadow-purple-500/40
-                transition-all duration-300"
+                            onClick={() => navigate("/cart-item")}
+                            className="group cursor-pointer flex items-center gap-2 px-5 py-2.5 rounded-xl text-sm font-semibold text-white bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-500 hover:to-pink-500 shadow-lg shadow-purple-500/20 hover:shadow-purple-500/40 transition-all duration-300"
                         >
                             <MdOutlineShoppingCart size={22} />
 
                             <ArrowUpRight
                                 size={16}
-                                className="group-hover:translate-x-1
-                  group-hover:-translate-y-1 transition"
+                                className="group-hover:translate-x-1 group-hover:-translate-y-1 transition"
                             />
                         </button>
                     </div>
@@ -107,9 +100,7 @@ const Header = () => {
                     {/* Mobile Button */}
                     <button
                         onClick={() => setOpen(!open)}
-                        className="md:hidden w-10 h-10 flex items-center justify-center
-              rounded-xl bg-white/5 border border-white/10
-              text-white"
+                        className="md:hidden w-10 h-10 flex items-center justify-center rounded-xl bg-white/5 border border-white/10 text-white"
                     >
                         {open ? <X size={21} /> : <Menu size={21} />}
                     </button>

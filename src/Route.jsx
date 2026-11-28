@@ -7,6 +7,10 @@ import ForgotPassword from "./ForgetPassword/ForgetPassword";
 import Getstart from "./Getsatart/Getstart";
 import DitelsLandingPage from "./DitelssLandingPage/DitelsLandingPage";
 import PricingCard from "./PriceCard/PriceCard";
+import CartSection from "./Cartsection/CartItem";
+import Checkout from "./Cartsection/ChekoutPayment";
+import Confirmation from "./Cartsection/Conformation";
+import StoreFigmaCard from "./FigmaCard/StoreFigmaCard";
 
 export const router = createBrowserRouter([
     {
@@ -34,12 +38,28 @@ export const router = createBrowserRouter([
         element: <Getstart />,
     },
     {
+        path: "/cart-item",
+        element: <CartSection />,
+    },
+    {
+        path: "/cart-item/oder-payment",
+        element: <Checkout />,
+    },
+    {
+        path: "/cart-item/oder-conform",
+        element: <Confirmation />,
+    },
+    {
         path: "/DitelsLandingPage",
         element: <DitelsLandingPage />,
     },
     {
         path: "/pricing",
         element: <PricingCard />,
+    },
+    {
+        path: "/web-app-CardStore",
+        element: <StoreFigmaCard/>,
     },
 
     {

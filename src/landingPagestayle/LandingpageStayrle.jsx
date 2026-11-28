@@ -102,7 +102,7 @@ const LandingPage = () => {
                     </div>
 
                     {/* Navbar Button */}
-                    <button onClick={() => navigate("/get-started/:1")} className="hidden rounded-full border border-slate-700 bg-white/5 px-5 py-2.5 text-sm font-medium backdrop-blur-md transition hover:border-blue-500 hover:bg-blue-500/10 md:block">
+                    <button onClick={() => navigate("/web-app-CardStore")} className="hidden rounded-full border border-slate-700 bg-white/5 px-5 py-2.5 text-sm font-medium backdrop-blur-md transition hover:border-blue-500 hover:bg-blue-500/10 md:block">
                         Get Started
                     </button>
                 </div>
@@ -131,7 +131,7 @@ const LandingPage = () => {
                             </p>
                             <div className=" flex lg:gap-3 gap-2">
                                 {/* Navbar Button */}
-                                <button onClick={() => navigate("/get-started/:1")} className=" rounded-full border border-slate-700 bg-white/5 px-5 py-2.5 text-sm font-medium backdrop-blur-md transition hover:border-blue-500 hover:bg-blue-500/10 md:block">
+                                <button onClick={() => navigate("/web-app-CardStore")} className=" rounded-full border border-slate-700 bg-white/5 px-5 py-2.5 text-sm font-medium backdrop-blur-md transition hover:border-blue-500 hover:bg-blue-500/10 md:block">
                                     Get Started
                                 </button>
                                 {/* Navbar Button */}
