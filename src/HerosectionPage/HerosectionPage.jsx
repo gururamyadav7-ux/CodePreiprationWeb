@@ -64,7 +64,7 @@ const HerosectionPage = () => {
     return (
         <div className="w-full h-screen bg-black flex justify-center items-center">
             <Header />
-            <div className="w-full lg:mt-42 h-screen flex">
+            <div className="w-full h-screen flex">
                 <div className="w-full lg:w-1/2 h-full flex flex-col justify-center items-center lg:items-start gap-4 px-4 lg:px-20">
                     <h1 className="text-5xl text-white font-bold">Welcome to Our Website</h1>
                     <p className="text-lg text-gray-400">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
@@ -82,8 +82,7 @@ const HerosectionPage = () => {
 
                         <ArrowUpRight
                             size={16}
-                            className="group-hover:translate-x-1
-                  group-hover:-translate-y-1 transition"
+                            className="group-hover:translate-x-1 group-hover:-translate-y-1 transition"
                         />
                     </button>
                 </div>
