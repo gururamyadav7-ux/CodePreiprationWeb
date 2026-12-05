@@ -47,7 +47,7 @@ const Header = () => {
                                 UIScodehelp
                             </h1>
 
-                            <p className="text-[9px] uppercase tracking-[0.25em] text-gray-500">
+                            <p className="text-[9px] uppercase tracking-[0.25em] text-white/50 group-hover:text-white/80 transition duration-300">
                                 Premium website template
                             </p>
                         </div>
@@ -129,11 +129,15 @@ const Header = () => {
                         </nav>
 
                         <div className="mt-4 pt-4 border-t border-white/10">
-                            <button className="w-full py-3 text-gray-300">
+                            <button
+                                onClick={() => navigate("/login")}
+                                className="w-full py-3 text-gray-300">
                                 Login
                             </button>
 
-                            <button className="w-full items-center justify-center flex mt-2 py-3 rounded-xl
+                            <button
+                                onClick={() => navigate("/cart-item")}
+                                className="w-full items-center justify-center flex mt-2 py-3 rounded-xl
                                                 font-semibold text-white
                                                 bg-gradient-to-r from-blue-600 to-purple-600
                             ">

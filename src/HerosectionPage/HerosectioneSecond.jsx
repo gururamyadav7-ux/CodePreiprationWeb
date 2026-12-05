@@ -1,5 +1,6 @@
 
 import { useRef, useState, useLayoutEffect, useEffect } from "react";
+import { IoSearchOutline } from "react-icons/io5";
 import gsap from "gsap";
 
 const SearchItem = [
@@ -108,8 +109,11 @@ const HerosectioneSecond = () => {
                     </div>
                     <div>
                         <div className=" flex gap-2">
-                            <div className=" w-[90%] h-10 border border-gray-500 rounded-xl ">
-                                <input className=" w-full h-full rounded-xl pl-2" type="text" placeholder=" Search for templet and more" />
+                            <div className=" w-[90%] relative h-10 border overflow-hidden border-gray-500 rounded-xl ">
+                                <i className=" flex items-center justify-center absolute bg-white h-full w-10 top-1/2 left-0 transform -translate-y-1/2">
+                                    <IoSearchOutline className="text-[20px] text-gray-950 " />
+                                </i>
+                                <input className="w-full h-full border outline-none rounded-xl pl-11" type="text" placeholder=" Search for templet and more" />
                             </div>
                             <div>
                                 <button className=" w-30 h-10 flex items-center justify-center bg-blue-600 text-white text-[14px] rounded-[10px] ">
