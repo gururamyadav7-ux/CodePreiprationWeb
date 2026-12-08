@@ -62,7 +62,7 @@ const Card = ({ time, src, key, webSiteName, onClick }) => {
                             </p>
                         </div>
 
-                        <button onClick={onClick} className="flex items-center gap-2 rounded-xl bg-[#1e1e1e] px-5 py-3 text-sm font-semibold text-white transition-all duration-300 hover:bg-[#a259ff]">
+                        <button onClick={onClick} className="flex items-center gap-2 rounded-xl bg-[#1e1e1e] px-5 py-3 text-sm font-semibold text-white transition-all duration-300 hover:bg-[#ff5100]">
                             View Design
                             <ArrowUpRight size={16} />
                         </button>

@@ -11,6 +11,8 @@ import CartSection from "./Cartsection/CartItem";
 import Checkout from "./Cartsection/ChekoutPayment";
 import Confirmation from "./Cartsection/Conformation";
 import StoreFigmaCard from "./FigmaCard/StoreFigmaCard";
+import SettingsPage from "./landingPagestayle/SettingInfo";
+import VideoDemo from "./VideoDemo/VideoDemo";
 
 export const router = createBrowserRouter([
     {
@@ -58,8 +60,16 @@ export const router = createBrowserRouter([
         element: <PricingCard />,
     },
     {
+        path: "/video-demo",
+        element: <VideoDemo />,
+    },
+    {
+        path: "/Settings",
+        element: <SettingsPage />,
+    },
+    {
         path: "/web-app-CardStore",
-        element: <StoreFigmaCard/>,
+        element: <StoreFigmaCard />,
     },
 
     {

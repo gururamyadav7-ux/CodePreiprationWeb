@@ -3,7 +3,7 @@ import { useState } from "react";
 import { FiSearch, FiX } from "react-icons/fi";
 
 function PremiumSearch({
-    color = "purple",
+    color = "yellow",
     placeholder = "Search anything...",
     onSearch,
 }) {
@@ -145,7 +145,7 @@ function PremiumSearch({
                 {/* Search Button */}
                 <button
                     type="submit"
-                    className={`shrink-0 rounded-xl bg-gradient-to-r ${theme.button} px-4 py-2 text-sm font-semibold transition-all duration-300 hover:scale-105 active:scale-95 ${theme.shadow} shadow-lg ${isLight ? "text-gray-900" : "text-white"
+                    className={`shrink-0 rounded-xl cursor-pointer bg-gradient-to-r ${theme.button} px-4 py-2 text-sm font-semibold transition-all duration-300 hover:scale-105 active:scale-95 ${theme.shadow} shadow-lg ${isLight ? "text-gray-900" : "text-white"
                         }`}
                 >
                     Search

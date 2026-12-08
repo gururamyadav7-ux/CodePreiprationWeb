@@ -1,5 +1,5 @@
 
-import { Check, Sparkles } from "lucide-react";
+import { Check } from "lucide-react";
 
 const plans = [
     {
@@ -56,16 +56,11 @@ const plans = [
 
 const PricingCard = () => {
     return (
-        <section className="min-h-screen w-full bg-[#050816] px-5 py-20 text-white">
+        <section className="min-h-screen w-full px-5 py-20 text-white">
             <div className="mx-auto max-w-7xl">
 
                 {/* Heading */}
                 <div className="mb-16 text-center">
-                    <div className="mb-5 inline-flex items-center gap-2 rounded-full border border-purple-400/30 bg-purple-400/10 px-4 py-2 text-sm text-purple-300">
-                        <Sparkles size={16} />
-                        Premium Plans
-                    </div>
-
                     <h1 className="text-4xl font-black tracking-tight md:text-6xl">
                         Choose Your{" "}
                         <span className="bg-gradient-to-r from-cyan-400 via-blue-500 to-purple-500 bg-clip-text text-transparent">

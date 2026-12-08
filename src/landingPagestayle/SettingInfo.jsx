@@ -9,6 +9,9 @@ import {
     Smartphone, Eye,
 } from "lucide-react";
 
+import { IoMenu } from "react-icons/io5";
+import { HiMiniXMark } from "react-icons/hi2";
+
 const menuItems = [
     { title: "Account Settings", icon: UserRound, desc: "Manage your personal information" },
     { title: "Seller Settings", icon: Store, desc: "Manage your seller profile" },
@@ -24,7 +27,8 @@ const menuItems = [
 
 export default function SettingsPage() {
     const [active, setActive] = useState("Account Settings");
-    const [dark, setDark] = useState(true);
+    const [dark, setDark] = useState(false);
+    const bgColor = dark ? "bg-[#f5f6fa] text-black" : "bg-[#090b14] text-white";
     const [mobileOpen, setMobileOpen] = useState(false);
     const [notifications, setNotifications] = useState({
         email: true,
@@ -70,35 +74,37 @@ export default function SettingsPage() {
             [key]: !prev[key],
         }));
     };
-
-    const isDark = dark;
-
     return (
         <div
             ref={pageRef}
-            className={`${isDark ? "dark" : ""} w-full h-auto bg-[#f5f6fa] dark:bg-[#090b14] text-slate-900 dark:text-white transition-colors duration-300`}
+            className={`w-full h-auto ${bgColor} text-slate-900 dark:text-white transition-colors duration-300`}
         >
-            <div className="min-h-screen bg-[#f5f6fa] dark:bg-[#090b14] text-slate-900 dark:text-white transition-colors duration-300">
+            <div className="min-h-screen text-slate-900 dark:text-white transition-colors duration-300">
+                <div className="flex bg-[#090b14] lg:hidden items-center justify-between p-4 md:p-6 lg:p-8 border-b border-slate-200 dark:border-white/10">
+                    <h4 className=" font-bold">Settings <span className="text-violet-500">.</span></h4>
+
+                    <div>
+                        <i className="cursor-pointer text-white"
+                            onClick={() => setMobileOpen(!mobileOpen)}
+                        >
+                            {mobileOpen ? <HiMiniXMark size={24} /> : <IoMenu size={24} />}
+                        </i>
+                    </div>
+                </div>
 
                 <div className="max-w-[1600px] mx-auto flex min-h-screen">
 
                     {/* Sidebar */}
-                    <aside className={`
-            fixed lg:sticky top-0 left-0 z-40
-            w-[280px] h-screen
-            bg-white dark:bg-[#10131f]
-            border-r border-slate-200 dark:border-white/10
-            p-5 flex flex-col
-            transition-transform duration-300
-            ${mobileOpen ? "translate-x-0" : "-translate-x-full lg:translate-x-0"}
-          `}>
+                    <aside
+                        className={`fixed lg:sticky top-0 left-0 z-40 w-[280px] h-screen bg-white dark:bg-[#10131f] border-r border-slate-200 dark:border-white/10 p-5 flex flex-col transition-transform duration-300 ${mobileOpen ? "translate-x-0" : "-translate-x-full lg:translate-x-0"}`}
+                    >
 
                         <div className="flex items-center gap-3 mb-10 px-2">
                             <div className="w-11 h-11 rounded-xl bg-gradient-to-br from-violet-500 to-indigo-600 flex items-center justify-center">
                                 <Store className="text-white" />
                             </div>
                             <div>
-                                <h1 className="text-xl font-extrabold">Market<span className="text-violet-500">Hub</span></h1>
+                                <h1 className="text-xl font-extrabold">UIS<span className="text-violet-500">codehelp</span></h1>
                                 <p className="text-xs text-slate-400">Marketplace Dashboard</p>
                             </div>
                         </div>
@@ -118,7 +124,7 @@ export default function SettingsPage() {
                                             setActive(item.title);
                                             setMobileOpen(false);
                                         }}
-                                        className={`sidebar-item w-full flex items-center gap-3 p-3 rounded-xl text-sm transition-all ${selected
+                                        className={`w-full flex items-center gap-3 p-3 rounded-xl text-sm transition-all ${selected
                                             ? "bg-violet-600 shadow-lg text-white shadow-violet-600/20"
                                             : " text-white hover:bg-violet-50 dark:hover:bg-white/5 hover:text-violet-500"
                                             }`}
@@ -154,7 +160,7 @@ export default function SettingsPage() {
                                 <p className="text-sm text-slate-400 mb-2">
                                     Dashboard / Settings
                                 </p>
-                                <h2 className="text-3xl font-extrabold">{active}</h2>
+                                <h2 className={`text-3xl ${dark ? "text-black" : "text-white"} font-extrabold`}>{active}</h2>
                                 <p className="text-sm text-slate-400 mt-2">
                                     Manage your marketplace account and preferences.
                                 </p>
@@ -163,7 +169,7 @@ export default function SettingsPage() {
                             <div className="flex items-center gap-3">
                                 <button
                                     onClick={() => setDark(!dark)}
-                                    className="w-11 h-11 rounded-xl bg-white dark:bg-[#171b2b] border border-slate-200 dark:border-white/10 flex items-center justify-center hover:scale-105 transition"
+                                    className={`w-11 h-11 rounded-xl border border-slate-200 ${dark ? "bg-[#090b14] text-white" : "bg-[#f5f6fa] text-black"} flex items-center justify-center hover:scale-105 transition`}
                                 >
                                     {dark ? <Sun size={19} /> : <Moon size={19} />}
                                 </button>
@@ -324,9 +330,9 @@ export default function SettingsPage() {
                         <div className="flex flex-col sm:flex-row justify-between items-center gap-3 mt-8 text-xs text-slate-400">
                             <p>© 2026 MarketHub. All rights reserved.</p>
                             <div className="flex gap-5">
-                                <button>Privacy Policy</button>
-                                <button>Terms & Conditions</button>
-                                <button className="text-red-500 flex items-center gap-1">
+                                <button className="cursor-pointer">Privacy Policy</button>
+                                <button className="cursor-pointer">Terms & Conditions</button>
+                                <button className="cursor-pointer text-red-500 flex items-center gap-1">
                                     <LogOut size={14} /> Logout
                                 </button>
                             </div>

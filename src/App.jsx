@@ -5,6 +5,7 @@ import Footer from "./Footer/Footer";
 import LandingPage from "./landingPagestayle/LandingpageStayrle";
 import PricingCard from "./PriceCard/PriceCard";
 import PremiumFAQ from "./queation/Queastion";
+import BusinessShowcase from "./ReuseAbleCode/AtoSlide";
 
 const App = () => {
   return (
@@ -12,6 +13,7 @@ const App = () => {
       <LandingPage />
       <Course />
       <FigmaCard />
+      <BusinessShowcase/>
       <PricingCard />
       <PremiumFAQ />
       <Footer />

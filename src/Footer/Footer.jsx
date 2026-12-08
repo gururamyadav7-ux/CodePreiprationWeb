@@ -162,7 +162,7 @@ const Footer = () => {
                 className="min-w-0 flex-1 bg-transparent px-3 py-3 text-sm text-white outline-none placeholder:text-slate-500"
               />
 
-              <button className="rounded-lg bg-gradient-to-r from-blue-500 to-purple-600 px-5 text-sm font-semibold transition hover:opacity-90">
+              <button className="rounded-lg bg-gradient-to-r from-orange-500 to-yellow-400 px-5 text-sm font-semibold transition hover:opacity-90">
                 Join
               </button>
             </div>
