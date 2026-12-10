@@ -116,7 +116,7 @@ const HerosectioneSecond = () => {
                                 <input className="w-full h-full border outline-none rounded-xl pl-11" type="text" placeholder=" Search for templet and more" />
                             </div>
                             <div>
-                                <button className=" w-30 h-10 flex items-center cursor-pointer justify-center bg-gradient-to-r from-yellow-400 to-orange-500 text-black font-bold text-[14px] rounded-[10px] ">
+                                <button className=" w-30 h-10 flex items-center cursor-pointer justify-center bg-blue-700 text-white hover:bg-blue-800 font-bold text-[14px] rounded-[10px] ">
                                     Browser item
                                 </button>
                             </div>

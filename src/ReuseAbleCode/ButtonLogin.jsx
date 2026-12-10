@@ -14,7 +14,6 @@ const PremiumButtonLogin = ({
             className={`
         group relative inline-flex items-center cursor-pointer justify-center gap-2
         overflow-hidden rounded-3xl
-        bg-gradient-to-r from-yellow-400 via-purple-600 to-green-600
         px-7 py-2.5
         text-sm font-semibold text-white
         shadow-lg shadow-purple-500/30

@@ -49,7 +49,7 @@ const Confirmation = () => {
     const total = subtotal + shipping + tax;
 
     return (
-        <div className="min-h-screen bg-slate-950">
+        <div className="min-h-screen bg-black">
 
             {/* Header */}
             <header className="bg-white border-b">

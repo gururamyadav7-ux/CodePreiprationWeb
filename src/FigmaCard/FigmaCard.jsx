@@ -19,7 +19,7 @@ const FigmaCard = () => {
 
     ];
     return (
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-2 xl:grid-cols-3 gap-6 w-full min-h-screen p-6 bg-slate-950">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-2 xl:grid-cols-3 gap-6 w-full min-h-screen p-6">
             {cards.map((card) => (
                 <Card onClick={() => navigate(`/get-started/:${card.id}`)} key={card.id} src={card.src} time={card.time} userName={card.userName} webSiteName={card.webSiteName} />
             ))}

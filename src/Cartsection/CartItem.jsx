@@ -45,7 +45,7 @@ export default function CartSection() {
     const total = subtotal
 
     return (
-        <section className="min-h-screen bg-slate-950 px-4 py-12 md:px-10">
+        <section className="min-h-screen bg-black px-4 py-12 md:px-10">
             <CheckoutProgress />
 
             <div className="mx-auto max-w-6xl">

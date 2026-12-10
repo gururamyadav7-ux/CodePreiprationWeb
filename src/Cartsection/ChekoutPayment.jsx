@@ -68,7 +68,7 @@ const Checkout = () => {
     };
 
     return (
-        <div className="min-h-screen bg-slate-950">
+        <div className="min-h-screen bg-black">
 
             {/* Header */}
             <header className="bg-white border-b">
@@ -84,7 +84,7 @@ const Checkout = () => {
                 </div>
             </header>
 
-            <main className="max-w-7xl mx-auto px-4 py-8 bg-slate-950">
+            <main className="max-w-7xl mx-auto px-4 py-8 bg-black">
 
                 {/* Progress Bar */}
                 <div className="max-w-2xl mx-auto mb-12">

@@ -9,7 +9,7 @@ const steps = [
 
 const CheckoutProgress = ({ currentStep = 1 }) => {
     return (
-        <div className="w-full max-w-3xl mx-auto px-4 py-8">
+        <div className="w-full max-w-3xl bg-black mx-auto px-4 py-8">
             <div className="relative flex items-center justify-between">
 
                 {/* Progress Background */}

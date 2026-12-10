@@ -37,7 +37,7 @@ const ForgotPassword = () => {
     };
 
     return (
-        <div className="relative flex min-h-screen items-center justify-center overflow-hidden bg-[#050816] px-5 py-10 text-white">
+        <div className="relative flex min-h-screen items-center justify-center overflow-hidden bg-black px-5 py-10 text-white">
 
             {/* Background Glow */}
             <div className="absolute left-[-120px] top-[-100px] h-[350px] w-[350px] rounded-full bg-cyan-500/20 blur-[120px]" />

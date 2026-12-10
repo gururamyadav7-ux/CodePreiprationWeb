@@ -1,47 +1,33 @@
 
 import { useState } from "react";
-import { Play, X, ArrowUpRight } from "lucide-react";
+import { Play, X, } from "lucide-react";
 
 export default function DemoVideo() {
     const [isOpen, setIsOpen] = useState(false);
 
     return (
-        <section className="relative overflow-hidden bg-[#080B16] px-6 py-24 text-white">
+        <section className="relative h-screen overflow-hidden bg-black py-5 px-2 text-white">
             {/* Background glow */}
             <div className="absolute left-1/2 top-0 h-96 w-96 -translate-x-1/2 rounded-full bg-violet-600/20 blur-[120px]" />
 
             <div className="relative mx-auto max-w-6xl">
                 <div className="mx-auto mb-12 max-w-2xl text-center">
-                    <h2 className="text-4xl font-bold tracking-tight md:text-6xl">
+                    <h2 className="text-2xl font-bold tracking-tight md:text-3xl">
                         See what makes us
                         <span className="block bg-gradient-to-r from-violet-400 to-cyan-400 bg-clip-text text-transparent">
                             different.
                         </span>
                     </h2>
 
-                    <p className="mt-5 text-base leading-7 text-slate-400 md:text-lg">
+                    <p className="mt-5 text-base leading-7 text-[12px] text-slate-400 md:text-[14px]">
                         Explore the experience, discover powerful features,
                         and see how effortlessly everything comes together.
                     </p>
                 </div>
 
                 {/* Video preview */}
-                <div className="group relative mx-auto max-w-5xl">
-                    <div className="absolute -inset-1 rounded-3xl bg-gradient-to-r from-violet-600 via-blue-500 to-cyan-400 opacity-40 blur-lg transition duration-500 group-hover:opacity-70" />
-
-                    <div className="relative overflow-hidden rounded-3xl border border-white/10 bg-[#111827] shadow-2xl">
-                        <div className="flex items-center justify-between border-b border-white/10 px-5 py-4">
-                            <div className="flex items-center gap-2">
-                                <span className="h-2.5 w-2.5 rounded-full bg-red-400" />
-                                <span className="h-2.5 w-2.5 rounded-full bg-yellow-400" />
-                                <span className="h-2.5 w-2.5 rounded-full bg-green-400" />
-                            </div>
-                            <span className="text-xs tracking-widest text-slate-500">
-                                PRODUCT OVERVIEW
-                            </span>
-                            <ArrowUpRight className="text-slate-500" size={18} />
-                        </div>
-
+                <div className="group relative mx-auto max-w-3xl">
+                    <div className="relative overflow-hidden rounded-xl border border-white/10 bg-[#111827]">
                         <div className="relative aspect-video">
                             <img
                                 src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=1600"
@@ -53,7 +39,7 @@ export default function DemoVideo() {
 
                             <button
                                 onClick={() => setIsOpen(true)}
-                                className="absolute left-1/2 top-1/2 flex h-20 w-20 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border border-white/40 bg-white/20 text-white shadow-2xl backdrop-blur-xl transition duration-300 hover:scale-110 hover:bg-violet-600"
+                                className="absolute left-1/2 top-1/2 flex h-20 w-20 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border border-white/40 bg-white/20 text-white shadow-2xl backdrop-blur-xl transition duration-300 hover:scale-110 hover:bg-orange-600"
                                 aria-label="Play demo video"
                             >
                                 <Play size={30} fill="currentColor" />
@@ -89,7 +75,7 @@ export default function DemoVideo() {
                     onClick={() => setIsOpen(false)}
                 >
                     <div
-                        className="relative w-full max-w-5xl overflow-hidden rounded-2xl border border-white/10 bg-black shadow-2xl"
+                        className="relative w-full max-w-2xl overflow-hidden rounded-2xl border border-white/10 bg-black shadow-2xl"
                         onClick={(e) => e.stopPropagation()}
                     >
                         <button

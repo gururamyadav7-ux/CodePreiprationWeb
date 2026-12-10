@@ -9,10 +9,10 @@ import {
 
 const Footer = () => {
   return (
-    <footer className="relative overflow-hidden bg-slate-950 text-white">
+    <footer className="relative overflow-hidden text-white">
 
       {/* Background Glow */}
-      <div className="absolute -top-32 left-1/2 h-72 w-72 -translate-x-1/2 rounded-full bg-blue-600/20 blur-3xl"></div>
+      <div className="absolute -top-32 left-1/2 h-72 w-72 -translate-x-1/2 rounded-full bg-orange-600/10 blur-3xl"></div>
 
       <div className="relative mx-auto max-w-7xl px-6 py-16 lg:px-8">
 
