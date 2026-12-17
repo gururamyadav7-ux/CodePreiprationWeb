@@ -44,7 +44,7 @@ const Header = () => {
 
                         <div>
                             <h1 className="text-xl font-bold tracking-tight text-white">
-                                UIScodehelp
+                                UIScoder
                             </h1>
 
                             <p className="text-[9px] uppercase tracking-[0.25em] text-white/50 group-hover:text-white/80 transition duration-300">

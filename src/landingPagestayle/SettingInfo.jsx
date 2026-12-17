@@ -104,7 +104,7 @@ export default function SettingsPage() {
                                 <Store className="text-white" />
                             </div>
                             <div>
-                                <h1 className="text-xl font-extrabold">UIS<span className="text-violet-500">codehelp</span></h1>
+                                <h1 className="text-xl font-extrabold">UIS<span className="text-violet-500">coder</span></h1>
                                 <p className="text-xs text-slate-400">Marketplace Dashboard</p>
                             </div>
                         </div>

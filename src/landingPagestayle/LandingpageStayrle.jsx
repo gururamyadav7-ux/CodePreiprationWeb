@@ -73,7 +73,7 @@ const LandingPage = () => {
                     </div>
 
                     <span className="text-xl font-bold tracking-tight">
-                        UIScodeHelp<span className="text-blue-400">.</span>
+                        UIScoder<span className="text-blue-400">.</span>
                     </span>
                 </div>
                 <button
@@ -157,9 +157,9 @@ const LandingPage = () => {
                     </div>
                     <div className=" absolute top-0 z-30 w-full h-full">
                         <div ref={cardRef} className=" bg-black/70 h-[70vh] lg:ml-5 rounded-xl border border-slate-700 lg:w-[30%] ml-2 w-[95%] flex flex-col items-center justify-center gap-8 lg:px-20 mt-20">
-                            <h1 className="text-5xl font-extrabold text-orange-600 text-shadow-white">UIS<span className=" text-3xl text-white">code</span><span className=" text-white text-2xl">help</span><span className=" bg-orange-600 w-[5px] h-[5px] "></span></h1>
+                            <h1 className="text-5xl font-extrabold text-orange-600 text-shadow-white">UIS<span className=" text-3xl text-white">coder</span></h1>
                             <p className=" text-center">
-                                Lorem ipsum dolor sit amet consectetur adipisicing elit. Sunt quia similique aut magnam quam perspiciatis minima adipisci. Harum exercitationem debitis commodi veritatis libero? Est, minima a maiores accusantium minus omnis.
+                                UIScoder it's a marketplace curated by top industry leaders to bring you the best resources and solutions for your design process. And if you need a little extra help with a project, our team is always ready to chat.
                             </p>
                             <div className=" flex lg:gap-3 gap-2">
                                 {/* Navbar Button */}
